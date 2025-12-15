@@ -1,0 +1,121 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Chi Tiết</title>
+
+  <!-- Bootstrap CSS -->
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0-alpha1/dist/css/bootstrap.min.css" rel="stylesheet">
+  <link rel="stylesheet" href="assets/css/styles.css">
+
+  <style>
+    body {
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+    }
+    main {
+      flex: 1;
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Header -->
+  <header class="bg-primary text-white text-center p-3">
+    <h1>Chi Tiết Mặt Hàng</h1>
+  </header>
+
+  <!-- Navigation (ĐÃ SỬA) -->
+  <nav class="navbar navbar-expand-lg navbar-light bg-light">
+    <div class="container">
+      <a class="navbar-brand" href="index.html">Trang Chủ</a>
+
+      <!-- Nút toggle cho mobile -->
+      <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav">
+        <span class="navbar-toggler-icon"></span>
+      </button>
+
+      <div class="collapse navbar-collapse" id="navbarNav">
+        <ul class="navbar-nav ms-auto">
+          <li class="nav-item">
+            <a class="nav-link" href="list.html">Danh Sách</a>
+          </li>
+          <li class="nav-item">
+            <a class="nav-link active" href="detail.html">Chi Tiết</a>
+          </li>
+        </ul>
+      </div>
+    </div>
+  </nav>
+
+  <!-- Main Content -->
+  <main class="container mt-4">
+
+    <!-- Samsung Galaxy A7 -->
+    <div class="row mb-4">
+      <div class="col-12 text-center">
+        <h2>Samsung Galaxy A7</h2>
+
+        <img 
+          src="https://www.notebookcheck.net/fileadmin/_processed_/a/0/csm_IMG_20181111_121625_76a4a4582c.jpg"
+          alt="Samsung Galaxy A7"
+          class="img-fluid mb-3"
+          style="max-width: 300px;"
+        >
+
+        <p>Đây là mô tả chi tiết về Samsung Galaxy A7.</p>
+        <p><strong>Giá:</strong> 18.890.000 VNĐ</p>
+      </div>
+    </div>
+
+    <hr>
+
+    <!-- iPhone 13 Pro Max -->
+    <div class="row mb-4">
+      <div class="col-12 text-center">
+        <h2>iPhone 13 Pro Max</h2>
+
+        <img 
+          src="https://tse1.mm.bing.net/th/id/OIP.Y9Nrb0OeHToCYX7f8qeViAHaHa?cb=ucfimg"
+          alt="iPhone 13 Pro Max"
+          class="img-fluid mb-3"
+          style="max-width: 300px;"
+        >
+
+        <p>Đây là mô tả chi tiết về iPhone 13 Pro Max.</p>
+        <p><strong>Giá:</strong> 36.499.000 VNĐ</p>
+      </div>
+    </div>
+
+    <hr>
+
+    <!-- Tivi Sony Z8 -->
+    <div class="row mb-4">
+      <div class="col-12 text-center">
+        <h2>Tivi Sony Z8</h2>
+
+        <img 
+          src="https://tse2.mm.bing.net/th/id/OIP.-E3_D6ZxoHm9x3o734KtCgHaEK?pid=Api&P=0&h=180"
+          alt="Tivi Android Z8H"
+          class="img-fluid mb-3"
+          style="max-width: 400px;"
+        >
+
+        <p>Đây là mô tả chi tiết về Tivi Android Z8H.</p>
+        <p><strong>Giá:</strong> 67.999.000 VNĐ</p>
+      </div>
+    </div>
+
+  </main>
+
+  <!-- Footer -->
+  <footer class="bg-dark text-white text-center p-3">
+    <p class="mb-0">&copy; 2025 Web của Chúng Tôi</p>
+  </footer>
+
+  <!-- Bootstrap JS -->
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0-alpha1/dist/js/bootstrap.bundle.min.js"></script>
+</body>
+</html>

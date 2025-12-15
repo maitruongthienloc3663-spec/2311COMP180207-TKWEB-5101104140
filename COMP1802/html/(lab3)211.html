@@ -1,0 +1,143 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8">
+    <title>Đăng ký thành viên</title>
+    <style>
+        .mytextbox{
+            color:#99FF33;
+            background-color:#006699;
+            border:1px solid #996633;
+            width:300px;
+        }
+        #form1 table{
+            border:5px groove #993366;
+            background-color:#FFCCCC;
+            color:#003399;
+            margin:0px auto;
+        }
+        #form1 table td{
+            border:1px solid #CC9999;
+        }
+        textarea.mytextbox{
+            height:80px;
+        }
+    </style>
+</head>
+<body>
+<div style="width:650px;margin:20px auto;padding:20px;border:1px solid red;box-shadow:0 0 10px rgba(0,0,0,0.4);">
+<form id="form1">
+    <table cellpadding="4" cellspacing="0" border="1" width="500">
+        <caption>ĐĂNG KÝ THÀNH VIÊN CLB YÊU NHẠC</caption>
+        <tr>
+            <td>Họ tên</td>
+            <td><input type="text" id="txtHoTen" class="mytextbox" required placeholder="Nhập họ tên"></td>
+        </tr>
+        <tr>
+            <td>Tên đăng nhập</td>
+            <td><input type="text" id="txtUserName" class="mytextbox" required placeholder="Nhập username"></td>
+        </tr>
+        <tr>
+            <td>Mật khẩu</td>
+            <td><input type="password" id="txtPass" class="mytextbox" required></td>
+        </tr>
+        <tr>
+            <td>Gõ lại mật khẩu</td>
+            <td><input type="password" id="txtRepass" class="mytextbox" required></td>
+        </tr>
+        <tr>
+            <td>Phái</td>
+            <td>
+                <input type="radio" name="rdPhai" value="0">Nam
+                <input type="radio" name="rdPhai" value="1">Nữ
+            </td>
+        </tr>
+        <tr>
+            <td>Ngoại ngữ</td>
+            <td>
+                <input type="checkbox" id="chkAnh">Anh
+                <input type="checkbox" id="chkPhap">Pháp
+                <input type="checkbox" id="chkHoa">Hoa
+            </td>
+        </tr>
+        <tr>
+            <td>Nghề nghiệp</td>
+            <td>
+                <select id="cboNgheNghiep" class="mytextbox">
+                    <option value="0">Bạn làm nghề gì</option>
+                    <option value="1">Học sinh - Sinh viên</option>
+                    <option value="2">Giáo viên</option>
+                    <option value="3">Nhân viên</option>
+                </select>
+            </td>
+        </tr>
+        <tr>
+            <td>Hình</td>
+            <td><input type="file" id="fHinh" class="mytextbox"></td>
+        </tr>
+        <tr>
+            <td>Sở thích</td>
+            <td><textarea id="txtSoThich" class="mytextbox" placeholder="Nhập sở thích..."></textarea></td>
+        </tr>
+        <tr>
+            <td>Độ tuổi</td>
+            <td>
+                <select id="cboTuoi" class="mytextbox">
+                    <option value="18">18</option>
+                    <option value="19">19</option>
+                    <option value="20" selected>20</option>
+                    <option value="21">21</option>
+                    <option value="22">22</option>
+                    <option value="23">23</option>
+                    <option value="24">24</option>
+                    <option value="25">25</option>
+                    <option value="26">26</option>
+                    <option value="27">27</option>
+                    <option value="28">28</option>
+                    <option value="29">29</option>
+                    <option value="30">30</option>
+                    <option value="31">31</option>
+                    <option value="32">32</option>
+                    <option value="33">33</option>
+                    <option value="34">34</option>
+                    <option value="35">35</option>
+                    <option value="36">36</option>
+                    <option value="37">37</option>
+                    <option value="38">38</option>
+                    <option value="39">39</option>
+                    <option value="40">40</option>
+                    <option value="41">41</option>
+                    <option value="42">42</option>
+                    <option value="43">43</option>
+                    <option value="44">44</option>
+                    <option value="45">45</option>
+                </select>
+            </td>
+        </tr>
+        <tr>
+            <td>Thành phố</td>
+            <td>
+                <input list="citylist" class="mytextbox" placeholder="Chọn hoặc nhập thành phố">
+                <datalist id="citylist">
+                    <option value="Hà Nội">
+                    <option value="TP.HCM">
+                    <option value="Đà Nẵng">
+                    <option value="Cần Thơ">
+                    <option value="Hải Phòng">
+                    <option value="Nha Trang">
+                    <option value="Huế">
+                </datalist>
+            </td>
+        </tr>
+        <tr>
+            <td colspan="2" style="text-align:center;">
+                <input type="submit" id="btnDangKy" value="Đăng ký">
+                <input type="reset" id="btnXoa" value="Làm lại">
+                <input type="hidden" name="NgayDangKy" value="11/11/2011">
+            </td>
+        </tr>
+    </table>
+</form>
+</div>
+</body>
+</html>

@@ -1,0 +1,40 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <meta  charset="UTF-8">
+    <title>Padding</title>
+</head>
+<style>
+    div.none
+    {
+        border: solid red;
+        width: 300px;
+    }
+    div.padding
+    {
+        border: solid red;
+        padding: 10px;
+        width: 300px;
+    }
+    div.sizing
+    {
+        border: solid red;
+        padding: 10px;
+        width: 300px;
+        box-sizing: border-box;
+    }
+</style>
+<body>
+    <div class="none">
+        <p >TH1: Trường hợp phần tử Div chỉ có width=300</p>
+    </div>
+    <br>
+    <div class="padding">
+        <p>TH2: Trường hợp phân tử Div có padding và width=300 chung nhau</p>
+    </div>
+    <em>Nhận xét:mặc dù width=300 nhưng kt khác nhau, do có padding đặt chung</em><br>
+    <div class="sizing">
+        <p>Xử lý bổ sung thuộc tính box-sizing vào</p>
+    </div>
+</body>
+</html>

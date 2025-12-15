@@ -1,0 +1,207 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8">
+    <title>Quản Lý Sản Phẩm</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+
+    <style>
+        body { font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif; }
+    </style>
+</head>
+
+<body class="bg-gray-100 text-gray-800">
+
+<header class="bg-blue-600 text-white p-4 shadow">
+    <div class="max-w-5xl mx-auto flex justify-between">
+        <h1 class="font-bold text-xl">QUẢN LÝ SẢN PHẨM</h1>
+        <span>Sinh viên: Bùi Duy Hưng</span>
+    </div>
+</header>
+
+<div class="max-w-5xl mx-auto p-4 mt-4">
+
+    <!-- ADD + SEARCH -->
+    <div class="bg-white p-4 rounded shadow flex flex-col md:flex-row gap-4 justify-between mb-6">
+        <input id="searchInput" type="text"
+               class="border p-2 rounded w-full md:w-1/2"
+               placeholder="Tìm theo tên sản phẩm...">
+
+        <button onclick="openModal()"
+                class="bg-green-600 text-white px-5 py-2 rounded hover:bg-green-700">
+            <i class="fa fa-plus"></i> Thêm sản phẩm
+        </button>
+    </div>
+
+    <!-- TABLE -->
+    <div class="bg-white rounded shadow overflow-hidden">
+        <table class="w-full">
+            <thead class="bg-gray-200">
+                <tr>
+                    <th class="p-3">STT</th>
+                    <th class="p-3">Tên sản phẩm</th>
+                    <th class="p-3">Giá tiền (VNĐ)</th>
+                    <th class="p-3 text-right">Chức năng</th>
+                </tr>
+            </thead>
+            <tbody id="productTable"></tbody>
+        </table>
+
+        <p id="emptyMsg" class="hidden text-center p-6 text-gray-500">
+            Chưa có sản phẩm nào
+        </p>
+    </div>
+</div>
+
+<!-- MODAL -->
+<div id="modal" class="fixed inset-0 bg-black bg-opacity-50 hidden flex items-center justify-center">
+    <div class="bg-white w-full max-w-sm rounded shadow">
+        <div class="bg-blue-600 text-white p-3 font-bold">
+            Thêm / Sửa sản phẩm
+        </div>
+
+        <form id="productForm" class="p-4 space-y-4">
+            <input type="hidden" id="productId">
+
+            <input id="productName" type="text"
+                   class="w-full p-2 border rounded"
+                   placeholder="Tên sản phẩm"
+                   required>
+
+            <input id="productPrice" type="number"
+                   class="w-full p-2 border rounded"
+                   placeholder="Giá tiền (VNĐ)"
+                   min="0"
+                   required>
+
+            <div class="flex justify-end gap-2">
+                <button type="button" onclick="closeModal()"
+                        class="px-4 py-2 bg-gray-400 text-white rounded">
+                    Hủy
+                </button>
+                <button class="px-4 py-2 bg-blue-600 text-white rounded">
+                    Lưu
+                </button>
+            </div>
+        </form>
+    </div>
+</div>
+
+<script>
+const STORAGE_KEY = 'product_name_price';
+let products = JSON.parse(localStorage.getItem(STORAGE_KEY)) || [];
+
+/* FORMAT MONEY */
+function formatPrice(price) {
+    return price.toLocaleString('vi-VN') + ' ₫';
+}
+
+/* RENDER */
+function render(list = products) {
+    const tbody = document.getElementById('productTable');
+    const empty = document.getElementById('emptyMsg');
+    tbody.innerHTML = '';
+
+    if (list.length === 0) {
+        empty.classList.remove('hidden');
+        return;
+    }
+    empty.classList.add('hidden');
+
+    list.forEach((p, i) => {
+        tbody.innerHTML += `
+            <tr class="border-b hover:bg-gray-50">
+                <td class="p-3 text-center">${i + 1}</td>
+                <td class="p-3 font-semibold">${p.name}</td>
+                <td class="p-3 text-blue-600 font-bold">
+                    ${formatPrice(p.price)}
+                </td>
+                <td class="p-3 text-right">
+                    <button onclick="editProduct(${p.id})"
+                            class="text-blue-600 mr-3">
+                        Sửa
+                    </button>
+                    <button onclick="deleteProduct(${p.id})"
+                            class="text-red-600">
+                        Xóa
+                    </button>
+                </td>
+            </tr>`;
+    });
+}
+
+/* SAVE */
+function save() {
+    localStorage.setItem(STORAGE_KEY, JSON.stringify(products));
+    render();
+}
+
+/* MODAL */
+function openModal() {
+    productForm.reset();
+    productId.value = '';
+    modal.classList.remove('hidden');
+}
+function closeModal() {
+    modal.classList.add('hidden');
+}
+
+/* ADD + EDIT */
+productForm.onsubmit = e => {
+    e.preventDefault();
+
+    const id = productId.value;
+    const name = productName.value.trim();
+    const price = Number(productPrice.value);
+
+    if (!name || price < 0) return;
+
+    if (id) {
+        const p = products.find(x => x.id == id);
+        p.name = name;
+        p.price = price;
+    } else {
+        products.unshift({
+            id: Date.now(),
+            name,
+            price
+        });
+    }
+
+    save();
+    closeModal();
+};
+
+/* EDIT */
+function editProduct(id) {
+    const p = products.find(x => x.id === id);
+    productId.value = p.id;
+    productName.value = p.name;
+    productPrice.value = p.price;
+    modal.classList.remove('hidden');
+}
+
+/* DELETE */
+function deleteProduct(id) {
+    if (confirm('Xóa sản phẩm này?')) {
+        products = products.filter(p => p.id !== id);
+        save();
+    }
+}
+
+/* SEARCH */
+searchInput.oninput = e => {
+    const txt = e.target.value.toLowerCase();
+    render(products.filter(p =>
+        p.name.toLowerCase().includes(txt)
+    ));
+};
+
+render();
+</script>
+
+</body>
+</html>

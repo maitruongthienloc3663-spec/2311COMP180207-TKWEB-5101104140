@@ -1,0 +1,83 @@
+h2 {
+    color: red;
+    text-align: center;
+    font-family: Arial, sans-serif;
+}
+
+/* Thanh menu chính */
+ul {
+    width: 1200px;
+    margin: auto;
+    background: #CCC;        /* nền xám */
+    padding: 0;
+    list-style: none;
+    display: flex;           /* dùng flex thay float */
+}
+
+ul li {
+    position: relative;
+    border-right: 1px solid #999; /* đường kẻ phân cách */
+}
+
+ul li:last-child {
+    border-right: none; /* bỏ đường kẻ ở mục cuối */
+}
+ul li a {
+    text-decoration: none;
+    padding: 0 20px;
+    font-family: Arial, sans-serif;
+    color: white;
+    font-size: 14px;
+    line-height: 50px;
+    display: block;
+    transition: all 0.3s ease;
+}
+
+/* Hover cho menu cấp 1 */
+ul > li > a:hover {
+    background: #333;
+    color: #FFF;
+    border-bottom: 2px solid #F00;
+}
+
+/* Menu con (dropdown) */
+.dropdown .context {
+    display: none;
+    position: absolute;
+    top: 50px;
+    left: 0;
+    background: #EEE;
+    min-width: 150px;
+    width: 150px;
+    padding: 0;
+    list-style: none;
+    white-space: normal;
+    box-shadow: none;   /* bỏ bóng đổ */
+    z-index: 10;
+}
+.dropdown:hover .context {
+    display: block;
+}
+
+.dropdown .context li {
+    border-right: none; /* không cần đường kẻ dọc */
+}
+
+.dropdown .context li a {
+    color: black;
+    line-height: 40px;
+    border-bottom: 1px solid #CCC;
+    width: 150px;
+    display: block;
+    padding-left: 15px;
+}
+
+.dropdown .context li a:hover {
+    background: #F00;   /* nền đỏ nổi bật */
+    color: #FFF;        /* chữ trắng rõ ràng */
+    font-weight: bold;
+    border-bottom: none; /* bỏ viền dưới */
+}
+
+
+

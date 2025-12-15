@@ -1,0 +1,61 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <meta  charset="UTF-8">
+    <title>CSS</title>
+</head>
+<style>
+    .format
+    {
+        width: 120px;
+        height: 30px;
+        line-height: 30px;
+        text-align: center;
+        padding: 10px;
+        background: cornflowerblue;
+        border-radius: 5px;
+        text-shadow: 0px 0px 5px white;
+    }
+    .left
+    {
+        float: left;
+        margin: 0 10px 10px 0; 
+    }
+    .right
+    {
+        float: right;
+        margin: 0 0 10px 10px;
+    }
+    .center
+    {
+        margin: 0 auto;
+    }
+    .clearfix::after {
+        content: "";
+        display: table;
+        clear: both;
+    }
+</style>
+<body>
+    <div class="clearfix">
+        <div class="left format">
+            float:left
+        </div>
+        <p>The float CSS property specifies that an elenment should be taken from the normal flow and placed along the left or right side of its container, where text and inline elenmentwill wrap around it.</p>
+    </div>
+    <div class="clearfix">
+        <div class="right format">
+            float:right
+        </div>
+        <p>The float CSS property specifies that an elenment should be taken from the normal flow and placed along the left or right side of its container, where text and inline elenmentwill wrap around it.</p>
+    </div>
+    <div>
+        <p>Without floating, the inline-block elenments float like words in a text and block elenments just do not float and stay in a vetical block of full width.</p>
+        <div class="center format">
+            no floating block
+        </div>
+        <p>Without floating, the inline-block elenments float like words in a text and block elenments just do not float and stay in a vetical block of full width.</p>
+    </div>
+    
+</body>
+</html>

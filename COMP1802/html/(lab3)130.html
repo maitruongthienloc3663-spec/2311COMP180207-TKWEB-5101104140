@@ -1,0 +1,59 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8" />
+    <title>Hover me!</title>
+</head>
+<style>
+    body{
+        background:#fdeee0;
+        display:flex;
+        justify-content:center;
+        padding-top:20px;
+        font-family: Arial, sans-serif;
+    }
+    .container{
+        list-style:none;
+        padding:0;
+        margin:0 auto;
+        display:flex;
+        flex-direction:column;
+        gap:20px;{
+        display:flex;
+        flex-direction:column;
+        gap:20px;
+        width:250px;
+    }
+    .item a{
+        display:block;
+        width:100%;
+        padding:18px 0;
+        text-decoration:none;
+        background:#fff;
+        border-radius:10px;
+        box-shadow:0 2px 6px rgba(0,0,0,0.15);
+        text-align:center;
+        background:#fff;
+        color:#0834ff;
+        font-size:28px;
+        padding:18px 12px;
+        border-radius:10px;
+        border:none;
+        box-shadow:0 2px 6px rgba(0,0,0,0.15);
+        cursor:pointer;
+    }
+    .item a:hover{
+        -webkit-transform: rotate(-10deg) scale(2);
+        transform: rotate(-10deg) scale(2);
+        display:inline-block;
+    }
+</style>
+<body>
+    <ul class="container">
+        <li class="item"><a href="#">Hover me!</a></li>
+        <li class="item"><a href="#">Hover me!</a></li>
+        <li class="item"><a href="#">Hover me!</a></li>
+        <li class="item"><a href="#">Hover me!</a></li>
+    </ul>
+</body>
+</html>

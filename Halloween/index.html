@@ -1,0 +1,113 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8">
+    <title>Halloween</title>
+    <style>
+        body {
+            margin: 0;
+            font-family: "Segoe UI", Tahoma, sans-serif;
+            background: linear-gradient(180deg, #0b0b0b, #1a0f1f);
+            color: #f5f5f5;
+        }
+        header {
+            background: url('https://images.unsplash.com/photo-1508253578933-aaba0b7d53f5') center/cover no-repeat;
+            height: 300px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            text-align: center;
+        }
+        header h1 {
+            font-size: 56px;
+            color: orange;
+            text-shadow: 0 0 10px black;
+        }
+        section {
+            max-width: 1000px;
+            margin: 40px auto;
+            padding: 20px;
+        }
+        .intro {
+            font-size: 18px;
+            line-height: 1.7;
+        }
+        .cards {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 20px;
+            margin-top: 30px;
+        }
+        .card {
+            background: #1f1f1f;
+            border-radius: 12px;
+            padding: 20px;
+            box-shadow: 0 0 15px rgba(255,140,0,0.2);
+            transition: transform 0.3s;
+        }
+        .card:hover {
+            transform: translateY(-8px);
+        }
+        .card h3 {
+            color: #ff9800;
+            margin-bottom: 10px;
+        }
+        footer {
+            background: #0d0d0d;
+            text-align: center;
+            padding: 20px;
+            color: #aaa;
+        }
+        footer span {
+            color: orange;
+        }
+    </style>
+</head>
+<body>
+
+<header>
+    <h1>Halloween 🎃</h1>
+</header>
+
+<section>
+    <h2>Định nghĩa Halloween</h2>
+    <p class="intro">
+        Halloween là một lễ hội truyền thống được tổ chức vào ngày <strong>31 tháng 10</strong> hằng năm. 
+        Đây là dịp để con người tưởng nhớ đến những điều huyền bí, thế giới tâm linh, đồng thời cũng là 
+        ngày lễ mang tính giải trí, sáng tạo và gắn kết cộng đồng.
+    </p>
+
+    <h2>Nguồn gốc Halloween</h2>
+    <p class="intro">
+        Halloween bắt nguồn từ lễ hội <strong>Samhain</strong> của người Celt cổ đại, cách đây hơn 2.000 năm. 
+        Họ tin rằng vào đêm 31/10, ranh giới giữa người sống và người chết trở nên mong manh, các linh hồn 
+        có thể quay trở lại trần gian. Theo thời gian, lễ hội này được Kitô giáo hóa và lan rộng ra khắp thế giới.
+    </p>
+
+    <h2>Hoạt động tiêu biểu</h2>
+    <div class="cards">
+        <div class="card">
+            <h3>🎭 Hóa trang</h3>
+            <p>Mọi người mặc những bộ trang phục ma quái, phù thủy, ma cà rồng hoặc nhân vật yêu thích.</p>
+        </div>
+        <div class="card">
+            <h3>🍬 Trick or Treat</h3>
+            <p>Trẻ em gõ cửa từng nhà để xin kẹo với câu nói nổi tiếng "Trick or Treat".</p>
+        </div>
+        <div class="card">
+            <h3>👻 Không khí lễ hội</h3>
+            <p>Trang trí nhà cửa, xem phim kinh dị và tham gia các bữa tiệc Halloween sôi động.</p>
+        </div>
+        <div class="card">
+            <h3>🎃 Bí ngô Halloween</h3>
+            <p>Bí ngô được khoét và khắc mặt cười đáng sợ, bên trong đặt nến tạo không khí rùng rợn.</p>
+        </div>
+    </div>
+</section>
+
+<footer>
+    <p>© 2025 | Trang giới thiệu <span>Halloween</span></p>
+</footer>
+
+</body>
+</html>
